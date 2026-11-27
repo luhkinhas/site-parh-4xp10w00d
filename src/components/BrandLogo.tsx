@@ -1,13 +1,33 @@
+import { useId } from 'react'
 import { Link } from 'react-router-dom'
 
 import { cn } from '@/lib/utils'
 
 type BrandLogoProps = {
+  /** Versão clara (branca) para fundos azul-marinho, como cabeçalho e rodapé. */
   light?: boolean
+  /** Versão compacta para o cabeçalho contraído ao rolar. */
+  compact?: boolean
   className?: string
 }
 
-export function BrandLogo({ light = false, className }: BrandLogoProps) {
+// Pilha de fontes geométricas, próxima da arte original (Futura/Century Gothic).
+const SANS_STACK =
+  "'Century Gothic', CenturyGothic, AppleGothic, Futura, 'Avenir Next', 'Trebuchet MS', Arial, sans-serif"
+
+/**
+ * Marca oficial da PARH Aposentadoria, recriada em SVG a partir da arte enviada
+ * (apenas o logotipo "parh APOSENTADORIA", sem o bloco de horários de atendimento).
+ * Letras minúsculas "parh" cortadas por uma faixa (transparente) e faixa sólida
+ * com "APOSENTADORIA" em cor contrastante.
+ */
+export function BrandLogo({ light = false, compact = false, className }: BrandLogoProps) {
+  const rawId = useId()
+  // useId devolve ids que podem conter ":" — invalido em url(#id); remove tudo que não for [A-Za-z0-9_-].
+  const maskId = `parh-faixa-${rawId.replace(/[^a-zA-Z0-9_-]/g, '')}`
+  const ink = light ? '#FFFFFF' : '#1D1D1B'
+  const bandText = light ? '#0E2647' : '#FFFFFF'
+
   return (
     <Link
       to="/"
@@ -19,35 +39,42 @@ export function BrandLogo({ light = false, className }: BrandLogoProps) {
       )}
     >
       <svg
-        viewBox="0 0 205 64"
-        width="205"
-        height="64"
+        viewBox="0 0 340 190"
+        width="340"
+        height="190"
         role="img"
         aria-label="PARH Aposentadoria"
-        className="h-14 w-auto max-w-[12.5rem]"
+        className={cn('w-auto', compact ? 'h-9 sm:h-10' : 'h-12 sm:h-14')}
       >
-        <path d="M18 27C40 1 116 1 147 21C119 9 58 10 18 27Z" fill="#C29435" />
-        <path d="M30 25C53 8 111 9 141 23C105 14 61 15 30 25Z" fill="#F0D58F" />
+        <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="340" height="190">
+          <rect x="0" y="0" width="340" height="190" fill="#fff" />
+          <rect x="0" y="70" width="340" height="28" fill="#000" />
+        </mask>
         <text
-          x="43"
-          y="43"
-          fill={light ? '#FFFFFF' : '#14335C'}
-          fontFamily="Lora, Georgia, serif"
-          fontSize="31"
+          x="170"
+          y="124"
+          textAnchor="middle"
+          fill={ink}
+          fontFamily={SANS_STACK}
+          fontSize="148"
           fontWeight="700"
-          letterSpacing="1"
+          letterSpacing="-4"
+          mask={`url(#${maskId})`}
         >
-          PARH
+          parh
         </text>
+        <rect x="0" y="128" width="340" height="60" fill={ink} />
         <text
-          x="42"
-          y="60"
-          fill={light ? '#FFFFFF' : '#14335C'}
-          fontFamily="Inter, Arial, sans-serif"
-          fontSize="14"
-          fontWeight="600"
+          x="170"
+          y="168"
+          textAnchor="middle"
+          fill={bandText}
+          fontFamily={SANS_STACK}
+          fontSize="28"
+          fontWeight="700"
+          letterSpacing="3.5"
         >
-          Aposentadoria
+          APOSENTADORIA
         </text>
       </svg>
     </Link>

@@ -25,22 +25,35 @@ export default function Layout() {
   const { pathname } = useLocation()
   const showWhatsAppFloat = !['/contato', '/area-do-colaborador'].includes(pathname)
   const mainRef = useRef<HTMLElement>(null)
+  const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
     mainRef.current?.focus()
   }, [pathname])
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
   return (
     <div className="flex min-h-dvh flex-col">
       {/* header */}
       <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0E2647]/95 backdrop-blur">
-        <div className="page-container flex h-16 items-center justify-between">
+        <div
+          className={cn(
+            'page-container flex items-center justify-between border-b border-transparent transition-[height] duration-200 motion-reduce:transition-none',
+            scrolled ? 'h-14' : 'h-18',
+          )}
+        >
           <Link
             to="/"
             className="rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C46D]"
             aria-label="PARH Aposentadoria — página inicial"
           >
-            <BrandLogo />
+            <BrandLogo light compact={scrolled} />
           </Link>
           <nav aria-label="Navegação principal" className="hidden lg:block">
             <ul className="flex items-center gap-6">
