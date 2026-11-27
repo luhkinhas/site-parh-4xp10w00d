@@ -6,6 +6,7 @@ import { ServiceIcon } from '@/components/ServiceIcon'
 import { Button } from '@/components/ui/button'
 import { getServiceBySlug, services } from '@/data/services'
 import { usePageMeta } from '@/hooks/use-page-meta'
+import { siteConfig } from '@/config/site'
 
 export default function ServiceDetail() {
   const { slug } = useParams()
@@ -93,6 +94,15 @@ export default function ServiceDetail() {
                   <strong>Informações gerais.</strong> Cada caso é avaliado individualmente; a
                   análise definitiva é feita pela equipe PARH. O conteúdo não representa promessa de
                   concessão ou de resultado.
+                </p>
+              </div>
+              <div
+                className="mt-4 flex items-start gap-3 rounded-xl border border-[#C29435] bg-[#14335C] p-5 text-base leading-relaxed text-white"
+                role="note"
+              >
+                <Info className="mt-0.5 size-5 shrink-0 text-[#E8C46D]" aria-hidden="true" />
+                <p>
+                  <strong>Contagem gratuita.</strong> {siteConfig.freeCountingNotice}
                 </p>
               </div>
             </section>

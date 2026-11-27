@@ -64,9 +64,14 @@ const faqItems = [
       'O acompanhamento e os canais utilizados serão definidos no atendimento, de acordo com o serviço contratado. A futura Área do Cliente está em preparação; até lá, confirme qualquer atualização diretamente pelos canais oficiais da PARH.',
   },
   {
+    question: 'A contagem (análise) é paga?',
+    answer:
+      'Não. A contagem — a análise do seu histórico previdenciário — é gratuita. Você só começa a pagar depois de começar a receber o benefício. A análise explica os caminhos possíveis e não garante a concessão do benefício.',
+  },
+  {
     question: 'Como entrar em contato com a PARH?',
     answer:
-      'Você pode iniciar pelo formulário de pré-atendimento deste site. Os canais oficiais de telefone, WhatsApp e e-mail serão exibidos no rodapé assim que forem confirmados pela empresa.',
+      'Você pode falar conosco pelo WhatsApp, pelos telefones fixos ou pelo e-mail exibidos no rodapé, ou ainda pelo formulário de pré-atendimento desta página. Atendemos terças e quintas das 8h às 16h30 e domingos das 9h às 12h.',
   },
 ]
 
@@ -82,7 +87,7 @@ export default function Index() {
         <div className="page-container grid min-h-[30rem] items-center gap-8 py-10 lg:grid-cols-[0.9fr_1.1fr] lg:py-0">
           <div className="relative z-10 py-6 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 duration-500">
             <p className="mb-3 text-sm font-extrabold uppercase tracking-[0.14em] text-[#8A651E]">
-              Orientação previdenciária humanizada
+              Há {siteConfig.yearsOfExperience} anos no mercado
             </p>
             <h1 className="max-w-2xl font-serif text-4xl font-bold leading-[1.08] text-[#14335C] sm:text-5xl">
               Planejamento previdenciário com segurança e clareza.
@@ -160,7 +165,11 @@ export default function Index() {
         </div>
         <div className="page-container grid divide-y divide-[#C29435]/55 py-8 md:grid-cols-2 md:divide-x md:divide-y-0 xl:grid-cols-4">
           {[
-            { icon: Award, title: 'Anos de experiência', pending: true },
+            {
+              icon: Award,
+              title: 'Anos de experiência',
+              text: `${siteConfig.yearsOfExperience} anos de atuação no mercado`,
+            },
             { icon: UsersRound, title: 'Atendimentos realizados', pending: true },
             {
               icon: HeartHandshake,
@@ -219,8 +228,9 @@ export default function Index() {
                 direitos previdenciários, com comunicação clara, cuidado e responsabilidade.
               </p>
               <p className="mt-4 text-base leading-relaxed text-[#43566B]">
-                Este texto institucional é provisório e poderá ser substituído pela história oficial
-                da empresa após confirmação.
+                Atuando há {siteConfig.yearsOfExperience} anos no mercado — desde{' '}
+                {siteConfig.foundingYear} —, a PARH traz o sonho do trabalhador brasileiro para a
+                realidade, com orientação clara e cuidadosa em cada etapa.
               </p>
               <Button
                 asChild
@@ -242,8 +252,8 @@ export default function Index() {
               {[
                 ['Primeiro contato', 'Você entra em contato conosco e informa a sua necessidade.'],
                 [
-                  'Análise previdenciária',
-                  'Avaliamos as informações do seu caso e explicamos os caminhos possíveis.',
+                  'Análise previdenciária (contagem)',
+                  'Avaliamos as informações do seu caso e explicamos os caminhos possíveis. A contagem é gratuita.',
                 ],
                 [
                   'Orientação e acompanhamento',

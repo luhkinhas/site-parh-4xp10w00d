@@ -2,10 +2,10 @@ import { FileUp, Hourglass, MessageSquareText, Search, Waypoints } from 'lucide-
 import { Link } from 'react-router-dom'
 
 import { PageHeader } from '@/components/PageHeader'
-import { PendingInfo } from '@/components/PendingInfo'
 import { Button } from '@/components/ui/button'
 import { siteConfig } from '@/config/site'
 import { usePageMeta } from '@/hooks/use-page-meta'
+import { getEmailUrl, getPhoneUrl, getWhatsAppUrl } from '@/lib/safe-url'
 
 export default function ClientArea() {
   usePageMeta(
@@ -78,10 +78,33 @@ export default function ClientArea() {
               Por enquanto, utilize o formulário de pré-atendimento ou um dos canais oficiais
               confirmados.
             </p>
-            <div className="mt-5 flex flex-wrap justify-center gap-2">
-              {!siteConfig.phone && <PendingInfo label="Telefone" />}
-              {!siteConfig.whatsappNumber && <PendingInfo label="WhatsApp" />}
-              {!siteConfig.email && <PendingInfo label="E-mail" />}
+            <div className="mt-5 flex flex-wrap justify-center gap-2 text-base">
+              {siteConfig.whatsappNumber && (
+                <a
+                  href={getWhatsAppUrl(siteConfig.whatsappDigits)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-11 rounded-md border border-[#C29435] px-4 py-2 font-bold text-[#14335C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A651E]"
+                >
+                  WhatsApp: {siteConfig.whatsappNumber}
+                </a>
+              )}
+              {siteConfig.phone && (
+                <a
+                  href={getPhoneUrl(siteConfig.phone)}
+                  className="min-h-11 rounded-md border border-[#C29435] px-4 py-2 font-bold text-[#14335C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A651E]"
+                >
+                  Telefone: {siteConfig.phone}
+                </a>
+              )}
+              {siteConfig.email && (
+                <a
+                  href={getEmailUrl(siteConfig.email)}
+                  className="min-h-11 rounded-md border border-[#C29435] px-4 py-2 font-bold text-[#14335C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A651E]"
+                >
+                  E-mail: {siteConfig.email}
+                </a>
+              )}
             </div>
             <Button
               asChild

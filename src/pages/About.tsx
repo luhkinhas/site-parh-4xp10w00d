@@ -62,18 +62,15 @@ export default function About() {
                 junto ao INSS.
               </p>
               <p>
-                Este é um texto institucional provisório, preparado sem criar datas, números ou
-                fatos não confirmados. A história oficial da empresa poderá substituí-lo diretamente
-                nesta seção.
+                Fundada em {siteConfig.foundingYear}, a empresa atua há{' '}
+                {siteConfig.yearsOfExperience} anos no mercado, acumulando experiência no
+                acompanhamento de pedidos previdenciários e no atendimento a trabalhadores que
+                contribuíram a vida inteira.
               </p>
             </div>
             <div className="mt-7 rounded-xl border border-[#D8B565] bg-[#FBF5E8] p-5">
               <h2 className="font-serif text-xl font-bold text-[#14335C]">Ano de fundação</h2>
-              {siteConfig.foundingYear ? (
-                <p className="mt-2 text-lg font-bold text-[#34475C]">{siteConfig.foundingYear}</p>
-              ) : (
-                <PendingInfo full className="mt-3" />
-              )}
+              <p className="mt-2 text-lg font-bold text-[#34475C]">{siteConfig.foundingYear}</p>
             </div>
           </div>
         </div>
@@ -116,17 +113,17 @@ export default function About() {
               {
                 icon: Compass,
                 title: 'Missão',
-                text: 'Oferecer orientação previdenciária clara e responsável, respeitando a individualidade de cada pessoa.',
+                text: siteConfig.mission,
               },
               {
                 icon: Eye,
                 title: 'Visão',
-                text: 'Ser reconhecida pela confiança, pelo cuidado no atendimento e pela qualidade da informação prestada.',
+                text: siteConfig.vision,
               },
               {
                 icon: HeartHandshake,
                 title: 'Valores',
-                text: 'Ética, transparência, respeito, escuta atenta e compromisso com uma comunicação acessível.',
+                text: siteConfig.values,
               },
             ].map(({ icon: Icon, title, text }) => (
               <article
@@ -136,9 +133,6 @@ export default function About() {
                 <Icon className="size-10 text-[#8A651E]" aria-hidden="true" />
                 <h3 className="mt-5 font-serif text-2xl font-bold text-[#14335C]">{title}</h3>
                 <p className="mt-3 text-base leading-relaxed text-[#43566B]">{text}</p>
-                <p className="mt-4 text-sm font-bold text-[#6B4E16]">
-                  Texto provisório, sujeito à confirmação institucional.
-                </p>
               </article>
             ))}
           </div>

@@ -4,11 +4,12 @@ import { PageHeader } from '@/components/PageHeader'
 import { ServiceCard } from '@/components/ServiceCard'
 import { services } from '@/data/services'
 import { usePageMeta } from '@/hooks/use-page-meta'
+import { siteConfig } from '@/config/site'
 
 export default function Services() {
   usePageMeta(
     'Serviços',
-    'Conheça os serviços de orientação previdenciária da PARH para aposentadorias e benefícios do INSS.',
+    'Conheça os serviços de orientação previdenciária da PARH — contagem (análise) gratuita, você só paga quando começar a receber o benefício.',
   )
 
   return (
@@ -33,7 +34,7 @@ export default function Services() {
             role="note"
           >
             <Info className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
-            <p>Os serviços prestados serão confirmados pela empresa antes da publicação final.</p>
+            <p>{siteConfig.freeCountingNotice}</p>
           </div>
         </div>
       </section>

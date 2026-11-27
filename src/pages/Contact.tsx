@@ -1,6 +1,15 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { CheckCircle2, Clock3, Mail, MapPin, Phone, RotateCcw, ShieldAlert } from 'lucide-react'
-import { useRef, useState } from 'react'
+import {
+  CheckCircle2,
+  Clock3,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+  RotateCcw,
+  ShieldAlert,
+} from 'lucide-react'
+import { useRef, useState, type ReactNode } from 'react'
 import { useForm } from 'react-hook-form'
 import { Link, useSearchParams } from 'react-router-dom'
 import { z } from 'zod'
@@ -31,6 +40,7 @@ import { getServiceBySlug, services } from '@/data/services'
 import { usePageMeta } from '@/hooks/use-page-meta'
 import { useToast } from '@/hooks/use-toast'
 import { formatPhoneBR } from '@/lib/masks'
+import { getPhoneUrl, getWhatsAppUrl } from '@/lib/safe-url'
 
 const brazilianStates = [
   'AC',
@@ -91,7 +101,7 @@ function ContactInfo({
 }: {
   icon: typeof Phone
   label: string
-  value: string | null
+  value: ReactNode
 }) {
   return (
     <div className="flex items-start gap-3">
@@ -171,13 +181,40 @@ export default function Contact() {
                 Canais de atendimento
               </h2>
               <p className="mt-2 text-base leading-relaxed text-[#43566B]">
-                Os dados oficiais aparecerão aqui assim que forem confirmados pela empresa.
+                Fale conosco por um dos canais oficiais abaixo.
               </p>
             </div>
             <ContactInfo
               icon={Phone}
-              label="Telefone / WhatsApp"
-              value={siteConfig.phone ?? siteConfig.whatsappNumber}
+              label="Telefones fixos"
+              value={
+                <span className="block space-y-1">
+                  {siteConfig.phones.map((phone) => (
+                    <a
+                      key={phone}
+                      href={getPhoneUrl(phone)}
+                      className="block rounded-sm underline decoration-[#C29435] underline-offset-4 hover:text-[#14335C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A651E]"
+                    >
+                      {phone}
+                    </a>
+                  ))}
+                </span>
+              }
+            />
+            <ContactInfo
+              icon={MessageCircle}
+              label="WhatsApp"
+              value={
+                <a
+                  href={getWhatsAppUrl(siteConfig.whatsappDigits)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-sm underline decoration-[#C29435] underline-offset-4 hover:text-[#14335C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A651E]"
+                >
+                  {siteConfig.whatsappNumber}
+                  <span className="sr-only"> (abre em nova aba)</span>
+                </a>
+              }
             />
             <ContactInfo icon={Mail} label="E-mail" value={siteConfig.email} />
             <ContactInfo icon={MapPin} label="Endereço" value={siteConfig.address} />
@@ -186,6 +223,12 @@ export default function Contact() {
               label="Horário de atendimento"
               value={siteConfig.businessHours}
             />
+            <div className="rounded-xl border-l-4 border-[#C29435] bg-[#FBF5E8] p-5" role="note">
+              <p className="font-bold text-[#14335C]">A contagem (análise) é gratuita</p>
+              <p className="mt-2 text-base leading-relaxed text-[#43566B]">
+                {siteConfig.freeCountingNotice}
+              </p>
+            </div>
             <div className="rounded-xl border border-[#D8B565] bg-[#FBF5E8] p-5">
               <ShieldAlert className="size-7 text-[#8A651E]" aria-hidden="true" />
               <h2 className="mt-3 font-serif text-xl font-bold text-[#14335C]">

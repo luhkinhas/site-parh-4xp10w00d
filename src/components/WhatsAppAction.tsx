@@ -1,7 +1,6 @@
 import { MessageCircle } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
-import { useToast } from '@/hooks/use-toast'
 import { cn } from '@/lib/utils'
 import { getWhatsAppUrl } from '@/lib/safe-url'
 import { siteConfig } from '@/config/site'
@@ -17,8 +16,7 @@ export function WhatsAppAction({
   compact = false,
   floating = false,
 }: WhatsAppActionProps) {
-  const { toast } = useToast()
-  const href = getWhatsAppUrl(siteConfig.whatsappNumber)
+  const href = getWhatsAppUrl(siteConfig.whatsappDigits)
   const label = compact ? 'WhatsApp' : 'Fale pelo WhatsApp'
   const classes = cn(
     'min-h-12 gap-2 rounded-lg text-base font-bold',
@@ -45,13 +43,7 @@ export function WhatsAppAction({
       type="button"
       variant={floating ? 'default' : 'outline'}
       className={classes}
-      onClick={() =>
-        toast({
-          title: 'WhatsApp pendente de confirmação',
-          description:
-            'O número oficial ainda será configurado. Use a página de contato para conhecer os canais disponíveis.',
-        })
-      }
+      asChild={false}
     >
       <MessageCircle className="size-5" aria-hidden="true" />
       {label}
