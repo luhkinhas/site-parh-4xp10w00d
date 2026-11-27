@@ -1,10 +1,9 @@
-import { useId } from 'react'
 import { Link } from 'react-router-dom'
 
 import { cn } from '@/lib/utils'
 
 type BrandLogoProps = {
-  /** Versão clara (branca) para fundos azul-marinho, como cabeçalho e rodapé. */
+  /** Versão clara (branca e azul) para fundos azul-marinho, como cabeçalho e rodapé. */
   light?: boolean
   /** Versão compacta para o cabeçalho contraído ao rolar. */
   compact?: boolean
@@ -15,18 +14,25 @@ type BrandLogoProps = {
 const SANS_STACK =
   "'Century Gothic', CenturyGothic, AppleGothic, Futura, 'Avenir Next', 'Trebuchet MS', Arial, sans-serif"
 
+// Paleta da marca: azul-marinho do site, azul médio e branco.
+const NAVY = '#0E2647'
+const BLUE = '#2E6DB4'
+const WHITE = '#FFFFFF'
+
 /**
  * Marca oficial da PARH Aposentadoria, recriada em SVG a partir da arte enviada
  * (apenas o logotipo "parh APOSENTADORIA", sem o bloco de horários de atendimento).
- * Letras minúsculas "parh" cortadas por uma faixa (transparente) e faixa sólida
- * com "APOSENTADORIA" em cor contrastante.
+ * Composição em três camadas: faixa superior sólida, nome "parh" entre faixas
+ * (sobre faixa azul, para ler sobre o azul-marinho) e faixa inferior com "APOSENTADORIA".
  */
 export function BrandLogo({ light = false, compact = false, className }: BrandLogoProps) {
-  const rawId = useId()
-  // useId devolve ids que podem conter ":" — invalido em url(#id); remove tudo que não for [A-Za-z0-9_-].
-  const maskId = `parh-faixa-${rawId.replace(/[^a-zA-Z0-9_-]/g, '')}`
-  const ink = light ? '#FFFFFF' : '#1D1D1B'
-  const bandText = light ? '#0E2647' : '#FFFFFF'
+  // Versão clara: faixas brancas e azul, texto azul-marinho na faixa inferior.
+  // Versão escura (fundo claro): faixas em azul-marinho, texto branco.
+  const topFill = light ? WHITE : NAVY
+  const midFill = light ? BLUE : NAVY
+  const midText = WHITE
+  const bottomFill = light ? WHITE : NAVY
+  const bottomText = light ? NAVY : WHITE
 
   return (
     <Link
@@ -46,31 +52,31 @@ export function BrandLogo({ light = false, compact = false, className }: BrandLo
         aria-label="PARH Aposentadoria"
         className={cn('w-auto', compact ? 'h-9 sm:h-10' : 'h-12 sm:h-14')}
       >
-        <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="340" height="190">
-          <rect x="0" y="0" width="340" height="190" fill="#fff" />
-          <rect x="0" y="70" width="340" height="28" fill="#000" />
-        </mask>
+        {/* Faixa superior */}
+        <rect x="0" y="0" width="340" height="50" fill={topFill} />
+        {/* Nome "parh" entre as faixas */}
+        <rect x="0" y="56" width="340" height="80" fill={midFill} />
         <text
           x="170"
-          y="124"
+          y="116"
           textAnchor="middle"
-          fill={ink}
+          fill={midText}
           fontFamily={SANS_STACK}
-          fontSize="148"
+          fontSize="80"
           fontWeight="700"
-          letterSpacing="-4"
-          mask={`url(#${maskId})`}
+          letterSpacing="-3"
         >
           parh
         </text>
-        <rect x="0" y="128" width="340" height="60" fill={ink} />
+        {/* Faixa inferior com o nome da atividade */}
+        <rect x="0" y="142" width="340" height="48" fill={bottomFill} />
         <text
           x="170"
-          y="168"
+          y="175"
           textAnchor="middle"
-          fill={bandText}
+          fill={bottomText}
           fontFamily={SANS_STACK}
-          fontSize="28"
+          fontSize="26"
           fontWeight="700"
           letterSpacing="3.5"
         >

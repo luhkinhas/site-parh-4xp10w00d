@@ -1,10 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 190">
-  <rect width="340" height="190" rx="32" fill="#1D1D1B"/>
-  <mask id="fm" maskUnits="userSpaceOnUse" x="0" y="0" width="340" height="190">
-    <rect x="0" y="0" width="340" height="190" fill="#fff"/>
-    <rect x="0" y="70" width="340" height="28" fill="#000"/>
-  </mask>
-  <text x="170" y="124" text-anchor="middle" fill="#FFFFFF" font-family="'Century Gothic', Futura, 'Avenir Next', 'Trebuchet MS', Arial, sans-serif" font-size="148" font-weight="700" letter-spacing="-4" mask="url(#fm)">parh</text>
-  <rect x="0" y="128" width="340" height="60" fill="#FFFFFF"/>
-  <text x="170" y="168" text-anchor="middle" fill="#1D1D1B" font-family="'Century Gothic', Futura, 'Avenir Next', 'Trebuchet MS', Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="3.5">APOSENTADORIA</text>
+  <rect width="340" height="190" rx="32" fill="#0E2647"/>
+  <rect x="0" y="0" width="340" height="50" fill="#FFFFFF"/>
+  <rect x="0" y="56" width="340" height="80" fill="#2E6DB4"/>
+  <text x="170" y="116" text-anchor="middle" fill="#FFFFFF" font-family="'Century Gothic', Futura, 'Avenir Next', 'Trebuchet MS', Arial, sans-serif" font-size="80" font-weight="700" letter-spacing="-3">parh</text>
+  <rect x="0" y="142" width="340" height="48" fill="#FFFFFF"/>
+  <text x="170" y="175" text-anchor="middle" fill="#0E2647" font-family="'Century Gothic', Futura, 'Avenir Next', 'Trebuchet MS', Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="3.5">APOSENTADORIA</text>
 </svg>
