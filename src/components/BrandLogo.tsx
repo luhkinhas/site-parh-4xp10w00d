@@ -1,12 +1,15 @@
+import { useId } from 'react'
 import { Link } from 'react-router-dom'
 
 import { cn } from '@/lib/utils'
 
 type BrandLogoProps = {
-  /** Versão clara (branca e azul) para fundos azul-marinho, como cabeçalho e rodapé. */
-  light?: boolean
-  /** Versão compacta para o cabeçalho contraído ao rolar. */
-  compact?: boolean
+  /**
+   * "split": cabeçalho. A linha entre o azul-marinho e o branco passa no meio de "parh":
+   * metade superior branca (sobre o azul-marinho), metade inferior preta (sobre o branco).
+   * "mono": fundo azul-marinho sem divisão (rodapé), tudo branco.
+   */
+  variant?: 'split' | 'mono'
   className?: string
 }
 
@@ -14,74 +17,100 @@ type BrandLogoProps = {
 const SANS_STACK =
   "'Century Gothic', CenturyGothic, AppleGothic, Futura, 'Avenir Next', 'Trebuchet MS', Arial, sans-serif"
 
-// Paleta da marca: azul-marinho do site, azul médio e branco.
-const NAVY = '#0E2647'
-const BLUE = '#2E6DB4'
-const WHITE = '#FFFFFF'
+// Geometria do SVG: 340 x 185. A linha de divisão (y = 86) fica no meio das letras "parh".
+const SPLIT_Y = 86
+const PARH_PROPS = {
+  x: 170,
+  y: 110,
+  textAnchor: 'middle' as const,
+  fontFamily: SANS_STACK,
+  fontSize: 96,
+  fontWeight: 700,
+  letterSpacing: -3,
+}
 
 /**
  * Marca oficial da PARH Aposentadoria, recriada em SVG a partir da arte enviada
- * (apenas o logotipo "parh APOSENTADORIA", sem o bloco de horários de atendimento).
- * Composição em três camadas: faixa superior sólida, nome "parh" entre faixas
- * (sobre faixa azul, para ler sobre o azul-marinho) e faixa inferior com "APOSENTADORIA".
+ * (apenas o logotipo "parh APOSENTADORIA", sem o bloco de horários).
+ * O tamanho vem da variável CSS --logo-h; a largura acompanha pela proporção do viewBox.
+ * O SVG não tem fundo: a parte de cima é transparente e fica sobre a faixa azul-marinho.
  */
-export function BrandLogo({ light = false, compact = false, className }: BrandLogoProps) {
-  // Versão clara: faixas brancas e azul, texto azul-marinho na faixa inferior.
-  // Versão escura (fundo claro): faixas em azul-marinho, texto branco.
-  const topFill = light ? WHITE : NAVY
-  const midFill = light ? BLUE : NAVY
-  const midText = WHITE
-  const bottomFill = light ? WHITE : NAVY
-  const bottomText = light ? NAVY : WHITE
+export function BrandLogo({ variant = 'split', className }: BrandLogoProps) {
+  const id = useId().replace(/:/g, '')
+  const split = variant === 'split'
 
   return (
     <Link
       to="/"
       aria-label="PARH Aposentadoria — ir para o início"
       className={cn(
-        'group inline-flex min-h-11 shrink-0 items-center rounded-md px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C29435] focus-visible:ring-offset-2',
-        light && 'focus-visible:ring-offset-[#0E2647]',
+        'inline-flex shrink-0 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C46D]',
         className,
       )}
     >
       <svg
-        viewBox="0 0 340 190"
-        width="340"
-        height="190"
-        role="img"
-        aria-label="PARH Aposentadoria"
-        className={cn('w-auto', compact ? 'h-9 sm:h-10' : 'h-12 sm:h-14')}
+        viewBox="0 0 340 185"
+        aria-hidden="true"
+        focusable="false"
+        className="block"
+        style={{
+          height: 'var(--logo-h, 9rem)',
+          width: 'calc(var(--logo-h, 9rem) * 340 / 185)',
+        }}
       >
-        {/* Faixa superior */}
-        <rect x="0" y="0" width="340" height="50" fill={topFill} />
-        {/* Nome "parh" entre as faixas */}
-        <rect x="0" y="56" width="340" height="80" fill={midFill} />
-        <text
-          x="170"
-          y="116"
-          textAnchor="middle"
-          fill={midText}
-          fontFamily={SANS_STACK}
-          fontSize="80"
-          fontWeight="700"
-          letterSpacing="-3"
-        >
-          parh
-        </text>
-        {/* Faixa inferior com o nome da atividade */}
-        <rect x="0" y="142" width="340" height="48" fill={bottomFill} />
-        <text
-          x="170"
-          y="175"
-          textAnchor="middle"
-          fill={bottomText}
-          fontFamily={SANS_STACK}
-          fontSize="26"
-          fontWeight="700"
-          letterSpacing="3.5"
-        >
-          APOSENTADORIA
-        </text>
+        {split ? (
+          <>
+            <defs>
+              <clipPath id={`${id}-top`}>
+                <rect x="0" y="0" width="340" height={SPLIT_Y} />
+              </clipPath>
+              <clipPath id={`${id}-bottom`}>
+                <rect x="0" y={SPLIT_Y} width="340" height={185 - SPLIT_Y} />
+              </clipPath>
+            </defs>
+            {/* Metade superior das letras: branca, sobre o azul-marinho */}
+            <text {...PARH_PROPS} fill="#FFFFFF" clipPath={`url(#${id}-top)`}>
+              parh
+            </text>
+            {/* Metade inferior das letras: preta, sobre o branco */}
+            <text {...PARH_PROPS} fill="#000000" clipPath={`url(#${id}-bottom)`}>
+              parh
+            </text>
+            {/* Retângulo preto com "APOSENTADORIA" branca, na parte branca do cabeçalho */}
+            <rect x="20" y="140" width="300" height="45" fill="#000000" />
+            <text
+              x="170"
+              y="172"
+              textAnchor="middle"
+              fill="#FFFFFF"
+              fontFamily={SANS_STACK}
+              fontSize="27"
+              fontWeight="700"
+              letterSpacing="3.5"
+            >
+              APOSENTADORIA
+            </text>
+          </>
+        ) : (
+          <>
+            <text {...PARH_PROPS} fill="#FFFFFF">
+              parh
+            </text>
+            <rect x="20" y="140" width="300" height="45" fill="#000000" />
+            <text
+              x="170"
+              y="172"
+              textAnchor="middle"
+              fill="#FFFFFF"
+              fontFamily={SANS_STACK}
+              fontSize="27"
+              fontWeight="700"
+              letterSpacing="3.5"
+            >
+              APOSENTADORIA
+            </text>
+          </>
+        )}
       </svg>
     </Link>
   )

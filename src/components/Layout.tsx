@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
-import { Mail, MapPin, MessageCircle, Menu, Phone, X } from 'lucide-react'
+import { Clock, Mail, MapPin, MessageCircle, Menu, Phone, X } from 'lucide-react'
 import { BrandLogo } from '@/components/BrandLogo'
 import { WhatsAppAction } from '@/components/WhatsAppAction'
 import { siteConfig } from '@/config/site'
@@ -40,75 +40,105 @@ export default function Layout() {
 
   return (
     <div className="flex min-h-dvh flex-col">
-      {/* header */}
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0E2647]/95 backdrop-blur">
-        <div
-          className={cn(
-            'page-container flex items-center justify-between border-b border-transparent transition-[height] duration-200 motion-reduce:transition-none',
-            scrolled ? 'h-14' : 'h-18',
-          )}
-        >
-          <Link
-            to="/"
-            className="rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C46D]"
-            aria-label="PARH Aposentadoria — página inicial"
-          >
-            <BrandLogo light compact={scrolled} />
-          </Link>
-          <nav aria-label="Navegação principal" className="hidden lg:block">
-            <ul className="flex items-center gap-6">
-              {navItems.map((item) => (
-                <li key={item.to}>
-                  <Link
-                    to={item.to}
-                    className={
-                      pathname === item.to
-                        ? 'font-semibold text-[#E8C46D]'
-                        : 'text-white hover:text-[#E8C46D]'
-                    }
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <div className="hidden items-center gap-2 lg:flex">
-            {areaLinks.map((link) => (
-              <Link
-                key={link.to}
-                to={link.to}
-                className={cn(
-                  'rounded-sm px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C46D]',
-                  link.variant === 'outline'
-                    ? 'border border-[#E8C46D] text-[#E8C46D] hover:bg-[#E8C46D]/10'
-                    : 'bg-[#E8C46D] text-[#0E2647] hover:bg-[#F0D58F]',
-                )}
-              >
-                {link.label}
-              </Link>
-            ))}
+      {/* header: faixa preta de contato, faixa azul-marinho com o menu e fundo branco abaixo */}
+      <header
+        className="sticky top-0 z-50 bg-white [--logo-h:6rem] md:[--logo-h:7rem] xl:[--logo-h:9rem]"
+        style={scrolled ? ({ '--logo-h': '5rem' } as CSSProperties) : undefined}
+      >
+        <div className="bg-black text-white">
+          <div className="page-container flex flex-wrap items-center gap-x-5 gap-y-1 py-2 text-sm">
+            <a
+              href={getPhoneUrl(siteConfig.phone)}
+              className="inline-flex items-center gap-2 rounded-sm hover:text-[#E8C46D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C46D]"
+            >
+              <Phone className="size-4 shrink-0 text-[#E8C46D]" aria-hidden="true" />
+              {siteConfig.phone}
+            </a>
+            <span className="hidden text-white/40 sm:inline" aria-hidden="true">
+              |
+            </span>
+            <a
+              href={getEmailUrl(siteConfig.email)}
+              className="inline-flex items-center gap-2 break-all rounded-sm hover:text-[#E8C46D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C46D]"
+            >
+              <Mail className="size-4 shrink-0 text-[#E8C46D]" aria-hidden="true" />
+              {siteConfig.email}
+            </a>
+            <span className="hidden text-white/40 sm:inline" aria-hidden="true">
+              |
+            </span>
+            <p className="inline-flex items-center gap-2">
+              <Clock className="size-4 shrink-0 text-[#E8C46D]" aria-hidden="true" />
+              <span>
+                <span className="font-bold">Atendimento:</span> {siteConfig.businessHours}
+              </span>
+            </p>
           </div>
-          <button
-            type="button"
-            onClick={() => setMobileOpen((open) => !open)}
-            aria-expanded={mobileOpen}
-            aria-controls="menu-mobile"
-            aria-label={mobileOpen ? 'Fechar menu' : 'Abrir menu'}
-            className="lg:hidden rounded-sm p-2 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C46D]"
-          >
-            {mobileOpen ? (
-              <X className="size-6" aria-hidden="true" />
-            ) : (
-              <Menu className="size-6" aria-hidden="true" />
-            )}
-          </button>
         </div>
+        <div className="bg-[#0E2647] text-white">
+          <div className="page-container relative flex h-[calc(var(--logo-h)*0.4649+1rem)] items-center justify-end gap-4">
+            {/* logotipo: a linha de divisão azul/branco passa no meio de "parh" */}
+            <BrandLogo
+              variant="split"
+              className="absolute left-5 top-full z-10 -translate-y-[46.49%] sm:left-8"
+            />
+            <nav aria-label="Navegação principal" className="hidden xl:block">
+              <ul className="flex items-center gap-6">
+                {navItems.map((item) => (
+                  <li key={item.to}>
+                    <Link
+                      to={item.to}
+                      className={
+                        pathname === item.to
+                          ? 'font-semibold text-[#E8C46D]'
+                          : 'text-white hover:text-[#E8C46D]'
+                      }
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <div className="hidden items-center gap-2 xl:flex">
+              {areaLinks.map((link) => (
+                <Link
+                  key={link.to}
+                  to={link.to}
+                  className={cn(
+                    'rounded-sm px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C46D]',
+                    link.variant === 'outline'
+                      ? 'border border-[#E8C46D] text-[#E8C46D] hover:bg-[#E8C46D]/10'
+                      : 'bg-[#E8C46D] text-[#0E2647] hover:bg-[#F0D58F]',
+                  )}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => setMobileOpen((open) => !open)}
+              aria-expanded={mobileOpen}
+              aria-controls="menu-mobile"
+              aria-label={mobileOpen ? 'Fechar menu' : 'Abrir menu'}
+              className="xl:hidden rounded-sm p-2 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C46D]"
+            >
+              {mobileOpen ? (
+                <X className="size-6" aria-hidden="true" />
+              ) : (
+                <Menu className="size-6" aria-hidden="true" />
+              )}
+            </button>
+          </div>
+        </div>
+        {/* espaço branco abaixo da faixa azul-marinho: recebe a metade inferior do logotipo */}
+        <div aria-hidden="true" className="h-[calc(var(--logo-h)*0.5351+0.75rem)] bg-white" />
         {mobileOpen ? (
           <nav
             id="menu-mobile"
             aria-label="Navegação principal (mobile)"
-            className="lg:hidden border-t border-white/10 bg-[#0E2647]"
+            className="xl:hidden border-t border-white/10 bg-[#0E2647]"
           >
             <ul className="page-container flex flex-col gap-1 py-4">
               {navItems.map((item) => (
@@ -158,7 +188,7 @@ export default function Layout() {
         <div className="page-container py-14">
           <div className="grid gap-10 border-b border-white/20 pb-10 md:grid-cols-2 lg:grid-cols-[1.25fr_1fr_1fr_0.85fr]">
             <div>
-              <BrandLogo light className="-ml-1" />
+              <BrandLogo variant="mono" className="-ml-1 [--logo-h:6rem]" />
               <p className="mt-4 max-w-sm text-base leading-relaxed text-[#D7E1EC]">
                 {siteConfig.tagline}
               </p>
