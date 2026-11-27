@@ -5,17 +5,22 @@ import { BrandLogo } from '@/components/BrandLogo'
 import { WhatsAppAction } from '@/components/WhatsAppAction'
 import { siteConfig } from '@/config/site'
 import { getWhatsAppUrl, getEmailUrl, getPhoneUrl } from '@/lib/safe-url'
+import { cn } from '@/lib/utils'
 
 const navItems = [
   { label: 'Início', to: '/' },
+  { label: 'Quem Somos', to: '/quem-somos' },
   { label: 'Serviços', to: '/servicos' },
   { label: 'Aposentadorias', to: '/aposentadorias' },
-  { label: 'Quem Somos', to: '/quem-somos' },
-  { label: 'Segurança', to: '/seguranca' },
   { label: 'Contato', to: '/contato' },
 ]
 
-export function Layout() {
+const areaLinks = [
+  { label: 'Área do Colaborador', to: '/area-do-colaborador', variant: 'outline' as const },
+  { label: 'Área do Cliente', to: '/area-do-cliente', variant: 'solid' as const },
+]
+
+export default function Layout() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const { pathname } = useLocation()
   const showWhatsAppFloat = !['/contato', '/area-do-colaborador'].includes(pathname)
@@ -38,7 +43,7 @@ export function Layout() {
             <BrandLogo />
           </Link>
           <nav aria-label="Navegação principal" className="hidden lg:block">
-            <ul className="flex items-center gap-7">
+            <ul className="flex items-center gap-6">
               {navItems.map((item) => (
                 <li key={item.to}>
                   <Link
@@ -55,6 +60,22 @@ export function Layout() {
               ))}
             </ul>
           </nav>
+          <div className="hidden items-center gap-2 lg:flex">
+            {areaLinks.map((link) => (
+              <Link
+                key={link.to}
+                to={link.to}
+                className={cn(
+                  'rounded-sm px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C46D]',
+                  link.variant === 'outline'
+                    ? 'border border-[#E8C46D] text-[#E8C46D] hover:bg-[#E8C46D]/10'
+                    : 'bg-[#E8C46D] text-[#0E2647] hover:bg-[#F0D58F]',
+                )}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
           <button
             type="button"
             onClick={() => setMobileOpen((open) => !open)}
@@ -93,6 +114,23 @@ export function Layout() {
                 </li>
               ))}
             </ul>
+            <div className="page-container flex flex-col gap-2 border-t border-white/10 pb-4 pt-3">
+              {areaLinks.map((link) => (
+                <Link
+                  key={link.to}
+                  to={link.to}
+                  onClick={() => setMobileOpen(false)}
+                  className={cn(
+                    'block rounded-sm px-3 py-3 text-center text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C46D]',
+                    link.variant === 'outline'
+                      ? 'border border-[#E8C46D] text-[#E8C46D]'
+                      : 'bg-[#E8C46D] text-[#0E2647]',
+                  )}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
           </nav>
         ) : null}
       </header>
